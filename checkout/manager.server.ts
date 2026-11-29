@@ -2,14 +2,13 @@ import type Stripe from 'stripe';
 
 import { getRequestEvent } from '$app/server';
 import { AuthHandle } from '@zeyolabs/kit/auth/sessions/handle';
-import { envStore } from '@zeyolabs/kit/utils/env';
 import { Error400 } from '@zeyolabs/kit/utils/errors';
 
 import { BasketCookies } from '../basket/cookies.server';
 import { BasketService, type BasketSummary } from '../basket/service.server';
 import { BundleParts } from '../bundles/library';
 import { ShopClients } from '../clients/shop.server';
-import { shopping } from '../config';
+import { shopEnv, shopping } from '../config';
 import { CustomerService } from '../customers/service.server';
 import { Images } from '../utils/images';
 
@@ -80,7 +79,7 @@ function sessionParams(
 	customerId: string | undefined
 ): Stripe.Checkout.SessionCreateParams {
 	const { checkout = {} } = shopping();
-	const imageBaseUrl = envStore().string('IMAGE_BASE_URL');
+	const imageBaseUrl = shopEnv.IMAGE_BASE_URL;
 	return {
 		allow_promotion_codes: checkout.promotionCodes || undefined,
 		cancel_url: `${origin}/basket`,

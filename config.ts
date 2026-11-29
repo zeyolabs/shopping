@@ -1,17 +1,18 @@
 import type { EmailBrand } from '@zeyolabs/kit/utils/email';
 
-import { envStore } from '@zeyolabs/kit/utils/env';
+import { EnvStore } from '@zeyolabs/kit/utils/env';
 
 import type { ShopDb } from './db/index';
 import type { DispatchEmailData } from './fulfilment/dispatch-email';
 import type { OrderEmailData } from './orders/email';
 import type { BackInStockEmailData } from './stock-alerts/email';
 
-const SHOP_SECRETS = {
-	royalMailApiKey: 'ROYALMAIL_API_KEY',
-	stripeSecretKey: 'STRIPE_SECRET_KEY',
-	stripeWebhookSecret: 'STRIPE_WEBHOOK_SECRET',
-} as const;
+/** The env this package reads. The app's entry point imports it (through its shopping config), so
+ *  `resolve()` fetches these secrets. */
+export const shopEnv = EnvStore.define({
+	secrets: ['ROYALMAIL_API_KEY', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'],
+	vars: ['IMAGE_BASE_URL'],
+});
 
 /** Postage rules layered on the per-zone rate table. */
 export type ShippingRules = {
@@ -85,8 +86,4 @@ export function shopping(): ShoppingConfig {
 	if (!current)
 		throw new Error('@zeyolabs/shopping is not configured: call configureShopping() first');
 	return current;
-}
-
-export function secret(key: keyof typeof SHOP_SECRETS): string {
-	return envStore().secret(SHOP_SECRETS[key]);
 }
