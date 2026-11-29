@@ -8,7 +8,7 @@ import { BasketCookies } from '../basket/cookies.server';
 import { BasketService, type BasketSummary } from '../basket/service.server';
 import { BundleParts } from '../bundles/library';
 import { ShopClients } from '../clients/shop.server';
-import { shopEnv, shopping } from '../config';
+import { shopping } from '../config';
 import { CustomerService } from '../customers/service.server';
 import { Images } from '../utils/images';
 
@@ -78,8 +78,8 @@ function sessionParams(
 	origin: string,
 	customerId: string | undefined
 ): Stripe.Checkout.SessionCreateParams {
-	const { checkout = {} } = shopping();
-	const imageBaseUrl = shopEnv.IMAGE_BASE_URL;
+	const { checkout = {}, env } = shopping();
+	const { imageBaseUrl } = env();
 	return {
 		allow_promotion_codes: checkout.promotionCodes || undefined,
 		cancel_url: `${origin}/basket`,

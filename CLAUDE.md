@@ -7,8 +7,8 @@ Leaves. Depends on `@zeyolabs/kit` and `@zeyolabs/ui`.
 
 The brand, shipping thresholds, order prefix, database and one
 function per email (`mail.orderConfirmed`, `newOrderAlert`, `orderDispatched`) arrive through
-`configureShopping()`, which just stores the config object. Secrets and `IMAGE_BASE_URL` come from `shopEnv` (`EnvStore.define` in `config.ts`) under
-fixed binding names; the app only binds them. The emails
+`configureShopping()`, which just stores the config object. The Stripe and Royal Mail keys and the image base URL come through `config.env()`, read
+from the app's own env (`EnvStore.define`). The emails
 default to `defaultShopMail`; a site can replace any of them. Page copy that names the site uses
 `shopContext().siteName` or comes in as a prop (e.g. `<Shop description intro>`).
 

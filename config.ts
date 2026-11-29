@@ -1,18 +1,18 @@
 import type { EmailBrand } from '@zeyolabs/kit/utils/email';
 
-import { EnvStore } from '@zeyolabs/kit/utils/env';
-
 import type { ShopDb } from './db/index';
 import type { DispatchEmailData } from './fulfilment/dispatch-email';
 import type { OrderEmailData } from './orders/email';
 import type { BackInStockEmailData } from './stock-alerts/email';
 
-/** The env this package reads. The app's entry point imports it (through its shopping config), so
- *  `resolve()` fetches these secrets. */
-export const shopEnv = EnvStore.define({
-	secrets: ['ROYALMAIL_API_KEY', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'],
-	vars: ['IMAGE_BASE_URL'],
-});
+/** Keys and settings the app reads from its own env. */
+export type ShopEnv = {
+	/** Product images, e.g. for Stripe Checkout line items. */
+	imageBaseUrl: string;
+	royalMailApiKey: string;
+	stripeSecretKey: string;
+	stripeWebhookSecret: string;
+};
 
 /** Postage rules layered on the per-zone rate table. */
 export type ShippingRules = {
@@ -69,6 +69,8 @@ export type ShoppingConfig = {
 	brand: EmailBrand;
 	checkout?: CheckoutOptions;
 	db: () => ShopDb;
+	/** Called per use, like `db`: secrets are only readable once the request's env is resolved. */
+	env: () => ShopEnv;
 	mail: ShopMail;
 	/** Letters before the random part of an order number, e.g. `PL` for `PL-ABC123`. */
 	orderNumberPrefix: string;

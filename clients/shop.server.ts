@@ -1,6 +1,6 @@
 import type Stripe from 'stripe';
 
-import { shopEnv } from '../config';
+import { shopping } from '../config';
 import { RoyalMailClient } from './royalmail';
 import { StripeClient } from './stripe';
 
@@ -11,10 +11,10 @@ import { StripeClient } from './stripe';
  */
 export const ShopClients = {
 	royalMail(): RoyalMailClient {
-		return new RoyalMailClient(shopEnv.ROYALMAIL_API_KEY);
+		return new RoyalMailClient(shopping().env().royalMailApiKey);
 	},
 
 	stripe(): Stripe {
-		return StripeClient.create(shopEnv.STRIPE_SECRET_KEY);
+		return StripeClient.create(shopping().env().stripeSecretKey);
 	},
 };

@@ -12,8 +12,8 @@ replace any email.
 
 ## Bindings
 
-The package defines these in `shopEnv` (`config.ts`) under fixed names, so the app binds them under
-exactly these names. Importing the shopping config from the hooks registers the secrets:
+The package reads no env itself: `configureShopping({ env: () => ({ ... }) })` hands it the values,
+from the app's `EnvStore.define`. The usual bindings:
 
 - Secrets: `ROYALMAIL_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
 - Var: `IMAGE_BASE_URL`.

@@ -10,7 +10,7 @@ vi.mock('../clients/shop.server', () => ({
 }));
 vi.mock('../config', async (original) => ({
 	...(await original<typeof Config>()),
-	shopEnv: { STRIPE_WEBHOOK_SECRET: 'whsec_test' },
+	shopping: () => ({ env: () => ({ stripeWebhookSecret: 'whsec_test' }) }),
 }));
 vi.mock('../orders/manager.server', () => ({ OrderManager: { fulfil } }));
 vi.mock('@zeyolabs/kit/server/logger', () => ({ logger: { error: vi.fn() } }));
