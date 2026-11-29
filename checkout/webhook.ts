@@ -2,7 +2,7 @@ import { logger } from '@zeyolabs/kit/server/logger';
 
 import { ShopClients } from '../clients/shop.server';
 import { StripeClient } from '../clients/stripe';
-import { secret } from '../config';
+import { shopping } from '../config';
 import { OrderManager } from '../orders/manager.server';
 
 const FULFIL_ON = new Set([
@@ -29,7 +29,7 @@ export const StripeWebhook = {
 			event = await ShopClients.stripe().webhooks.constructEventAsync(
 				await request.text(),
 				signature,
-				secret('stripeWebhookSecret'),
+				shopping().env().stripeWebhookSecret,
 				undefined,
 				StripeClient.webhookCrypto
 			);

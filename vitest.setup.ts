@@ -13,6 +13,12 @@ configureShopping({
 	db: () => {
 		throw new Error('no database in unit tests');
 	},
+	env: () => ({
+		imageBaseUrl: 'https://images.test.example',
+		royalMailApiKey: 'test-royal-mail',
+		stripeSecretKey: 'sk_test',
+		stripeWebhookSecret: 'whsec_test',
+	}),
 	mail: {
 		backInStock: async () => {},
 		newOrderAlert: async () => {},

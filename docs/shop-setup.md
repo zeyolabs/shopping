@@ -12,8 +12,8 @@ replace any email.
 
 ## Bindings
 
-The package reads these from `envStore()` under fixed names, so the app binds them under exactly
-these names and lists the secrets in `Secrets` (`core/secrets.ts`):
+The package reads no env itself: `configureShopping({ env: () => ({ ... }) })` hands it the values,
+from the app's `EnvStore.define`. The usual bindings:
 
 - Secrets: `ROYALMAIL_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
 - Var: `IMAGE_BASE_URL`.
