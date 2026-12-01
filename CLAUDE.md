@@ -85,5 +85,5 @@ from `__fixtures__/schema.sql`, an app's generated migrations; regenerate it whe
 - Money is integer pence, GBP only for now (`money.ts`). Timestamps are epoch ms.
 - Dependency versions are exact; `svelte`, `@sveltejs/kit`, `drizzle-orm`, `zod` and the other
   zeyo packages are peers.
-- Merging to `main` publishes a new `YYYY.M.N` version automatically (see README). Never tag or
-  publish by hand.
+- A release is a `vYYYY.M.N` tag on `main` (see README): merging publishes nothing. Never publish by
+  hand, and only tag when the user asks.
