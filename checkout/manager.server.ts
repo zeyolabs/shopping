@@ -1,7 +1,6 @@
 import type Stripe from 'stripe';
 
 import { getRequestEvent } from '$app/server';
-import { AuthHandle } from '@zeyolabs/kit/auth/sessions/handle';
 import { Error400 } from '@zeyolabs/kit/utils/errors';
 
 import { BasketCookies } from '../basket/cookies.server';
@@ -10,6 +9,7 @@ import { BundleParts } from '../bundles/library';
 import { ShopClients } from '../clients/shop.server';
 import { shopping } from '../config';
 import { CustomerService } from '../customers/service.server';
+import { sessionEmail } from '../customers/session.server';
 import { Images } from '../utils/images';
 
 type ShippableSummary = BasketSummary & { shipping: NonNullable<BasketSummary['shipping']> };
@@ -18,8 +18,8 @@ type ShippableSummary = BasketSummary & { shipping: NonNullable<BasketSummary['s
 export const CheckoutManager = {
 	/**
 	 * Prices the basket from the database and returns the Stripe Checkout URL to redirect to. The
-	 * order itself is only created from the webhook once paid. A signed-in customer (the app's kit
-	 * `AuthHandle` in front) is passed to Stripe as a Customer, so their saved details are filled
+	 * order itself is only created from the webhook once paid. A signed-in customer (the app's session
+	 * hook sets `locals.user`) is passed to Stripe as a Customer, so their saved details are filled
 	 * in; the email is read from their session here, never taken from the caller.
 	 */
 	async start(): Promise<{ url: string }> {
@@ -59,7 +59,7 @@ export const CheckoutManager = {
 
 		const client = ShopClients.stripe();
 		const customers = new CustomerService(db);
-		const email = AuthHandle.locals(event).user?.email;
+		const email = sessionEmail(event) ?? undefined;
 		const customerId = email ? await customers.stripeCustomerId(client, email) : undefined;
 		const session = await client.checkout.sessions.create(
 			sessionParams({ ...summary, shipping: summary.shipping }, url.origin, customerId)
