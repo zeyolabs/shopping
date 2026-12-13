@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Form, NumberField } from '@zeyolabs/ui/form';
+	import { Field, Form, Input, isLoading } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Span from '@zeyolabs/ui/text/Span.svelte';
@@ -15,9 +15,10 @@
 <Form defaults={{ stock }} {form} hidden={{ productId: id }} reset={false} schema={StockSchema}>
 	<Cluster gap="xs" justify="end" nowrap>
 		<!-- The column header says "Stock"; the label names the product for screen readers. -->
-		<NumberField name="stock" {form} inputmode="numeric">
-			<Span class="sr-only">Stock for {name}</Span>
-		</NumberField>
-		<Button {form}>Save</Button>
+		<Field field={form.fields.stock}>
+			{#snippet label()}<Span class="sr-only">Stock for {name}</Span>{/snippet}
+			{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
+		</Field>
+		<Button loading={isLoading(form)} type="submit">Save</Button>
 	</Cluster>
 </Form>

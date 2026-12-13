@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ShoppingBasket from '@lucide/svelte/icons/shopping-basket';
-	import { Form } from '@zeyolabs/ui/form';
+	import { Form, isLoading } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import ImageGallery from '@zeyolabs/ui/gallery/ImageGallery.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
@@ -181,7 +181,13 @@
 				reset={false}
 				schema={AddToBasketSchema}
 			>
-				<Button class="w-full sm:w-auto" {form} loadingMessage="Adding…" size="lg">
+				<Button
+					class="w-full sm:w-auto"
+					loading={isLoading(form)}
+					loadingMessage="Adding…"
+					size="lg"
+					type="submit"
+				>
 					<ShoppingBasket size={18} />
 					Add to basket
 				</Button>
