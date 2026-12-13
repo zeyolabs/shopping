@@ -9,7 +9,12 @@ export const ReviewSchema = z.object({
 	name: z.string().trim().min(1, 'enter the name to show').max(60),
 	number: ShopSchema.OrderNumber,
 	productId: Schema.Id,
-	rating: z.number().int().min(1, 'choose 1 to 5 stars').max(5, 'choose 1 to 5 stars'),
+	// A select submits its key as a string.
+	rating: z.coerce
+		.number<string>()
+		.int()
+		.min(1, 'choose 1 to 5 stars')
+		.max(5, 'choose 1 to 5 stars'),
 	title: z.string().trim().max(100).default(''),
 	token: ShopSchema.OrderToken,
 });
