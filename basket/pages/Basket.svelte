@@ -4,7 +4,7 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
-	import { Form } from '@zeyolabs/ui/form';
+	import { Form, isLoading } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import { Select } from '@zeyolabs/ui/form/primitives';
 	import Head from '@zeyolabs/ui/head/Head.svelte';
@@ -92,8 +92,8 @@
 								<Button
 									{...form.fields.quantity.as('submit', line.quantity - 1)}
 									aria-label="Decrease quantity of {line.name}"
-									{form}
 									icon
+									loading={isLoading(form)}
 									size="sm"
 									variant="secondary"
 								>
@@ -104,8 +104,8 @@
 									{...form.fields.quantity.as('submit', line.quantity + 1)}
 									aria-label="Increase quantity of {line.name}"
 									disabled={line.quantity >= line.limit}
-									{form}
 									icon
+									loading={isLoading(form)}
 									size="sm"
 									variant="secondary"
 								>

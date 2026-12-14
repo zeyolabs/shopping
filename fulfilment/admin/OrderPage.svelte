@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import Badge from '@zeyolabs/ui/badge/Badge.svelte';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
-	import { CheckboxField, Form, NumberField, SelectField, TextField } from '@zeyolabs/ui/form';
+	import { Checkbox, Field, Form, Input, isLoading, Select } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Head from '@zeyolabs/ui/head/Head.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
@@ -42,6 +42,7 @@
 	} from '../schema';
 
 	const context = shopContext();
+	const d = detailsForm.fields;
 	const number = $derived(page.params.number ?? '');
 
 	let printing = $state(false);
@@ -253,13 +254,14 @@
 			>
 				<Cluster gap="xs">
 					{#if stage === 'new'}
-						<Button {...updateOrderForm.fields.step.as('submit', 'start')} form={updateOrderForm}
-							>Start packing</Button
+						<Button
+							{...updateOrderForm.fields.step.as('submit', 'start')}
+							loading={isLoading(updateOrderForm)}>Start packing</Button
 						>
 					{:else if stage === 'packing'}
 						<Button
 							{...updateOrderForm.fields.step.as('submit', 'pack')}
-							form={updateOrderForm}
+							loading={isLoading(updateOrderForm)}
 							variant="secondary"
 						>
 							Mark packed
@@ -275,7 +277,7 @@
 					{#if stage === 'held'}
 						<Button
 							{...updateOrderForm.fields.step.as('submit', 'release')}
-							form={updateOrderForm}
+							loading={isLoading(updateOrderForm)}
 							variant="secondary"
 						>
 							Release hold
@@ -283,7 +285,7 @@
 					{:else if stage !== 'label'}
 						<Button
 							{...updateOrderForm.fields.step.as('submit', 'hold')}
-							form={updateOrderForm}
+							loading={isLoading(updateOrderForm)}
 							variant="secondary"
 						>
 							Put on hold
@@ -317,17 +319,25 @@
 					reset={false}
 					schema={ParcelSchema}
 				>
-					<NumberField name="weightGrams" form={parcelForm} inputmode="numeric"
-						>Weight (g)</NumberField
-					>
-					<SelectField
-						name="format"
-						form={parcelForm}
-						getLabel={(f) => Packing.FORMAT_LABELS[f]}
-						items={PACKAGE_FORMATS}
-						placeholder="Package format"
-					/>
-					<div><Button form={parcelForm}>Save parcel</Button></div>
+					<Field field={parcelForm.fields.weightGrams} label="Weight (g)">
+						{#snippet children(field)}<Input
+								inputmode="numeric"
+								{...field.as('number')}
+							/>{/snippet}
+					</Field>
+					<Field field={parcelForm.fields.format}>
+						{#snippet children(field)}
+							<Select
+								{...field.as('select')}
+								getLabel={(f) => Packing.FORMAT_LABELS[f]}
+								items={PACKAGE_FORMATS}
+								placeholder="Package format"
+							/>
+						{/snippet}
+					</Field>
+					<div>
+						<Button loading={isLoading(parcelForm)} type="submit">Save parcel</Button>
+					</div>
 				</Form>
 			{/key}
 		</section>
@@ -363,36 +373,56 @@
 					reset={false}
 					schema={OrderDetailsSchema}
 				>
-					<TextField name="name" form={detailsForm}>Name</TextField>
-					<TextField name="email" form={detailsForm} inputmode="email">Email</TextField>
-					<TextField name="phone" form={detailsForm} inputmode="tel" optional>Phone</TextField>
-					<TextField name="line1" form={detailsForm}>Address line 1</TextField>
-					<TextField name="line2" form={detailsForm} optional>Address line 2</TextField>
-					<TextField name="city" form={detailsForm}>Town or city</TextField>
-					<TextField name="postcode" autocapitalize="characters" form={detailsForm}
-						>Postcode</TextField
-					>
-					<TextField name="country" autocapitalize="characters" form={detailsForm}
-						>Country code (e.g. GB)</TextField
-					>
-					<SelectField
-						name="shippingService"
-						form={detailsForm}
-						getLabel={(s) => services.find((x) => x.service === s)?.name ?? s}
-						items={services.map((s) => s.service)}
-						placeholder="Postage service"
-					/>
+					<Field field={d.name} label="Name">
+						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.email} label="Email">
+						{#snippet children(field)}<Input inputmode="email" {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.phone} label="Phone" optional>
+						{#snippet children(field)}<Input inputmode="tel" {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.line1} label="Address line 1">
+						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.line2} label="Address line 2" optional>
+						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.city} label="Town or city">
+						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+					</Field>
+					<Field field={d.postcode} label="Postcode">
+						{#snippet children(field)}<Input
+								autocapitalize="characters"
+								{...field.as('text')}
+							/>{/snippet}
+					</Field>
+					<Field field={d.country} label="Country code (e.g. GB)">
+						{#snippet children(field)}<Input
+								autocapitalize="characters"
+								{...field.as('text')}
+							/>{/snippet}
+					</Field>
+					<Field field={d.shippingService}>
+						{#snippet children(field)}
+							<Select
+								{...field.as('select')}
+								getLabel={(s) => services.find((x) => x.service === s)?.name ?? s}
+								items={services.map((s) => s.service)}
+								placeholder="Postage service"
+							/>
+						{/snippet}
+					</Field>
 					{#if order.status === 'shipped'}
-						<TextField
-							name="trackingNumber"
-							autocapitalize="characters"
-							form={detailsForm}
-							optional
-						>
-							Tracking number (no email is sent)
-						</TextField>
+						<Field field={d.trackingNumber} label="Tracking number (no email is sent)" optional>
+							{#snippet children(field)}
+								<Input autocapitalize="characters" {...field.as('text')} />
+							{/snippet}
+						</Field>
 					{/if}
-					<div><Button form={detailsForm}>Save details</Button></div>
+					<div>
+						<Button loading={isLoading(detailsForm)} type="submit">Save details</Button>
+					</div>
 				</Form>
 			</details>
 		</section>
@@ -415,8 +445,12 @@
 				reset={false}
 				schema={RefundSchema}
 			>
-				<TextField name="amount" form={refundForm} inputmode="decimal">Amount (£)</TextField>
-				<div><Button form={refundForm} variant="secondary">Refund</Button></div>
+				<Field field={refundForm.fields.amount} label="Amount (£)">
+					{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
+				</Field>
+				<div>
+					<Button loading={isLoading(refundForm)} type="submit" variant="secondary">Refund</Button>
+				</div>
 			</Form>
 		</section>
 	{/if}
@@ -447,12 +481,17 @@
 				reset={false}
 				schema={ShipSchema}
 			>
-				<TextField name="trackingNumber" autocapitalize="characters" form={shipForm} optional>
-					Tracking number
-				</TextField>
-				<CheckboxField name="skipEmail" form={shipForm}>Do not email the customer</CheckboxField>
+				<Field field={shipForm.fields.trackingNumber} label="Tracking number" optional>
+					{#snippet children(field)}<Input
+							autocapitalize="characters"
+							{...field.as('text')}
+						/>{/snippet}
+				</Field>
+				<Field field={shipForm.fields.skipEmail} inline label="Do not email the customer">
+					{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
+				</Field>
 				<div>
-					<Button form={shipForm} loadingMessage="Sending…">
+					<Button loading={isLoading(shipForm)} loadingMessage="Sending…" type="submit">
 						{order.shippedAt ? 'Save and resend email' : 'Mark as dispatched and email customer'}
 					</Button>
 				</div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { CheckboxField, Form, MessageField, NumberField, TextField } from '@zeyolabs/ui/form';
+	import { Checkbox, Field, Form, Input, isLoading, TextArea } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Grid from '@zeyolabs/ui/layout/Grid.svelte';
@@ -27,7 +27,8 @@
 	// svelte-ignore state_referenced_locally
 	const p = product;
 	const form = saveProductForm.for(p?.id ?? 'new');
-	const { components, images } = form.fields;
+	const f = form.fields;
+	const { components, images } = f;
 
 	const imageRows = $derived(images.value() ?? []);
 	const componentRows = $derived(components.value() ?? []);
@@ -77,14 +78,28 @@
 >
 	<section class={section}>
 		<Title level={2} size="sm">Basics</Title>
-		<TextField name="name" {form}>Name</TextField>
+		<Field field={f.name} label="Name">
+			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+		</Field>
 		<Grid columns={2} gap="md" stack>
-			<TextField name="slug" {form} optional placeholder="made from the name">Slug (URL)</TextField>
-			<TextField name="sku" {form}>SKU</TextField>
-			<TextField name="price" {form} inputmode="decimal">Price (£)</TextField>
-			<TextField name="comparePrice" {form} inputmode="decimal" optional>Was price (£)</TextField>
+			<Field field={f.slug} label="Slug (URL)" optional>
+				{#snippet children(field)}
+					<Input placeholder="made from the name" {...field.as('text')} />
+				{/snippet}
+			</Field>
+			<Field field={f.sku} label="SKU">
+				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+			</Field>
+			<Field field={f.price} label="Price (£)">
+				{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
+			</Field>
+			<Field field={f.comparePrice} label="Was price (£)" optional>
+				{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
+			</Field>
 		</Grid>
-		<CheckboxField name="active" {form}>On sale in the shop</CheckboxField>
+		<Field field={f.active} inline label="On sale in the shop">
+			{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
+		</Field>
 		{#if p && slug && p.slug !== slug}
 			<Text color="secondary">
 				The old URL /product/{p.slug} will redirect to the new one.
@@ -94,12 +109,16 @@
 
 	<section class={section}>
 		<Title level={2} size="sm">Description</Title>
-		<TextField name="shortDescription" {form} optional>
-			Short description (search results, top of the page)
-		</TextField>
-		<MessageField name="description" defaultHeight={200} {form} optional
-			>Full description</MessageField
+		<Field
+			field={f.shortDescription}
+			label="Short description (search results, top of the page)"
+			optional
 		>
+			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+		</Field>
+		<Field field={f.description} label="Full description" optional>
+			{#snippet children(field)}<TextArea defaultHeight={200} {...field.as('text')} />{/snippet}
+		</Field>
 	</section>
 
 	<section class={section}>
@@ -187,7 +206,9 @@
 			<datalist id="variation-groups">
 				{#each options.variationGroups as group (group)}<option value={group}></option>{/each}
 			</datalist>
-			<TextField name="variationLabel" {form} optional>This option</TextField>
+			<Field field={f.variationLabel} label="This option" optional>
+				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+			</Field>
 		</Grid>
 	</section>
 
@@ -199,13 +220,31 @@
 			</Text>
 		</div>
 		<Grid columns={3} gap="md" stack>
-			<NumberField name="massGrams" {form} inputmode="numeric">Weight (g)</NumberField>
-			<NumberField name="maxPerOrder" {form} inputmode="numeric">Max per order</NumberField>
-			<NumberField name="packSize" {form} inputmode="numeric">Pack size (units)</NumberField>
-			<NumberField name="lowStockThreshold" {form} inputmode="numeric" optional placeholder="never">
-				"Only N left" from
-			</NumberField>
-			<NumberField name="sortOrder" {form} inputmode="numeric">Sort order</NumberField>
+			<Field field={f.massGrams} label="Weight (g)">
+				{#snippet children(field)}
+					<Input inputmode="numeric" {...field.as('number')} />
+				{/snippet}
+			</Field>
+			<Field field={f.maxPerOrder} label="Max per order">
+				{#snippet children(field)}
+					<Input inputmode="numeric" {...field.as('number')} />
+				{/snippet}
+			</Field>
+			<Field field={f.packSize} label="Pack size (units)">
+				{#snippet children(field)}
+					<Input inputmode="numeric" {...field.as('number')} />
+				{/snippet}
+			</Field>
+			<Field field={f.lowStockThreshold} label="&quot;Only N left&quot; from" optional>
+				{#snippet children(field)}
+					<Input inputmode="numeric" placeholder="never" {...field.as('number')} />
+				{/snippet}
+			</Field>
+			<Field field={f.sortOrder} label="Sort order">
+				{#snippet children(field)}
+					<Input inputmode="numeric" {...field.as('number')} />
+				{/snippet}
+			</Field>
 		</Grid>
 	</section>
 
@@ -254,7 +293,7 @@
 	</section>
 
 	<Cluster gap="md">
-		<Button {form} loadingMessage="Saving…">Save product</Button>
+		<Button loading={isLoading(form)} loadingMessage="Saving…" type="submit">Save product</Button>
 		{#if p?.active}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the shop's own domain -->
 			<a href="{context.siteUrl}/product/{p.slug}" rel="noopener" target="_blank">View in shop</a>

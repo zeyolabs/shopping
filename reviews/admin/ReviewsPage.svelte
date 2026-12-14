@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
-	import { Form } from '@zeyolabs/ui/form';
+	import { Form, isLoading } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Head from '@zeyolabs/ui/head/Head.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
@@ -90,11 +90,15 @@
 					>
 						<Cluster gap="xs">
 							{#if review.status !== 'approved'}
-								<Button {...form.fields.status.as('submit', 'approved')} {form}>Approve</Button>
+								<Button {...form.fields.status.as('submit', 'approved')} loading={isLoading(form)}
+									>Approve</Button
+								>
 							{/if}
 							{#if review.status !== 'rejected'}
-								<Button {...form.fields.status.as('submit', 'rejected')} {form} variant="secondary"
-									>Reject</Button
+								<Button
+									{...form.fields.status.as('submit', 'rejected')}
+									loading={isLoading(form)}
+									variant="secondary">Reject</Button
 								>
 							{/if}
 						</Cluster>

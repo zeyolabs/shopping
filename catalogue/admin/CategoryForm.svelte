@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Form, MessageField, NumberField, TextField } from '@zeyolabs/ui/form';
+	import { Field, Form, Input, isLoading, TextArea } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 
@@ -25,6 +25,7 @@
 
 	// svelte-ignore state_referenced_locally
 	const form = saveCategoryForm.for(category?.id ?? 'new');
+	const f = form.fields;
 </script>
 
 <Form
@@ -41,12 +42,22 @@
 	reset={false}
 	schema={CategoryFormSchema}
 >
-	<TextField name="name" {form}>Name</TextField>
-	<TextField name="slug" {form} optional placeholder="made from the name">Slug (URL)</TextField>
-	<MessageField name="description" {form} optional>Description</MessageField>
-	<NumberField name="sortOrder" {form} inputmode="numeric">Sort order</NumberField>
+	<Field field={f.name} label="Name">
+		{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+	</Field>
+	<Field field={f.slug} label="Slug (URL)" optional>
+		{#snippet children(field)}
+			<Input placeholder="made from the name" {...field.as('text')} />
+		{/snippet}
+	</Field>
+	<Field field={f.description} label="Description" optional>
+		{#snippet children(field)}<TextArea {...field.as('text')} />{/snippet}
+	</Field>
+	<Field field={f.sortOrder} label="Sort order">
+		{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
+	</Field>
 	<Cluster gap="sm">
-		<Button {form}>Save</Button>
+		<Button loading={isLoading(form)} type="submit">Save</Button>
 		<Button onclick={onDone} variant="secondary">Cancel</Button>
 	</Cluster>
 </Form>

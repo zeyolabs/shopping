@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { CheckboxField, Form, MessageField, NumberField, TextField } from '@zeyolabs/ui/form';
+	import { Checkbox, Field, Form, Input, isLoading, TextArea } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Grid from '@zeyolabs/ui/layout/Grid.svelte';
@@ -22,7 +22,8 @@
 	// svelte-ignore state_referenced_locally
 	const b = bundle;
 	const form = saveBundleForm.for(b?.id ?? 'new');
-	const { steps } = form.fields;
+	const f = form.fields;
+	const { steps } = f;
 	const stepRows = $derived(steps.value() ?? []);
 	const newStep = {
 		description: '',
@@ -69,18 +70,32 @@
 	schema={BundleFormSchema}
 >
 	<section class={section}>
-		<TextField name="name" {form}>Name</TextField>
+		<Field field={f.name} label="Name">
+			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+		</Field>
 		<Grid columns={2} gap="md" stack>
-			<TextField name="slug" {form} optional placeholder="made from the name">Slug (URL)</TextField>
-			<TextField name="image" {form} optional>Image file name</TextField>
+			<Field field={f.slug} label="Slug (URL)" optional>
+				{#snippet children(field)}
+					<Input placeholder="made from the name" {...field.as('text')} />
+				{/snippet}
+			</Field>
+			<Field field={f.image} label="Image file name" optional>
+				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+			</Field>
 		</Grid>
-		<MessageField name="description" {form} optional>Description</MessageField>
+		<Field field={f.description} label="Description" optional>
+			{#snippet children(field)}<TextArea {...field.as('text')} />{/snippet}
+		</Field>
 		<Grid columns={3} gap="md" stack>
-			<NumberField name="sortOrder" {form} inputmode="numeric">Sort order</NumberField>
-			<NumberField name="discountPercent" {form} inputmode="numeric">
-				Bundle discount % (not for kits)
-			</NumberField>
-			<CheckboxField name="active" {form}>On sale in the shop</CheckboxField>
+			<Field field={f.sortOrder} label="Sort order">
+				{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
+			</Field>
+			<Field field={f.discountPercent} label="Bundle discount % (not for kits)">
+				{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
+			</Field>
+			<Field field={f.active} inline label="On sale in the shop">
+				{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
+			</Field>
 		</Grid>
 	</section>
 
@@ -161,7 +176,7 @@
 	</div>
 
 	<Cluster gap="md">
-		<Button {form} loadingMessage="Saving…">Save bundle</Button>
+		<Button loading={isLoading(form)} loadingMessage="Saving…" type="submit">Save bundle</Button>
 		{#if b?.active}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the shop's own domain -->
 			<a href="{context.siteUrl}/bundle/{b.slug}" rel="noopener" target="_blank">View in shop</a>
