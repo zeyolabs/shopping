@@ -10,4 +10,4 @@ minimumReleaseAgeExclude:
 
 overrides:
   sharp: 0.35.6
-  undici: 8.14.0
+  undici: 8.14.1
