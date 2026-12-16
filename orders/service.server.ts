@@ -130,10 +130,6 @@ export class OrderService {
 		return new Map(rows.map((r) => [r.id, r.label ? `${r.name} (${r.label})` : r.name]));
 	}
 
-	async setRoyalMailOrderId(orderId: number, royalMailOrderId: string) {
-		await this.db.update(orders).set({ royalMailOrderId }).where(eq(orders.id, orderId));
-	}
-
 	/**
 	 * Writes the items and takes their stock in one atomic batch. False when another delivery of the
 	 * same session already wrote them (the batch failed and the items exist), so nothing is doubled.

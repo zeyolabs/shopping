@@ -3,10 +3,8 @@ import type Stripe from 'stripe';
 import { logger } from '@zeyolabs/kit/server/logger';
 
 import { BundleParts } from '../bundles/library';
-import { ClickAndDropRejected } from '../clients/royalmail';
 import { ShopClients } from '../clients/shop.server';
 import { shopping } from '../config';
-import { ShippingService } from '../shipping/service.server';
 import { type BundleLine, Orders, type PlainLine } from './library';
 import { OrderService } from './service.server';
 
@@ -16,7 +14,7 @@ export const OrderManager = {
 	 * Turns a paid Checkout Session into an order. Idempotent and resumable: Stripe retries webhooks
 	 * and the success page may race them. The unique `stripe_session_id` decides who creates the
 	 * order, and the unique (order, position) index plus the atomic item/stock batch decide who writes the
-	 * items; only that delivery sends the emails and pushes to Royal Mail.
+	 * items; only that delivery sends the emails. Click & Drop gets the order at packing, not here.
 	 */
 	async fulfil(sessionId: string): Promise<void> {
 		const config = shopping();
@@ -88,37 +86,6 @@ export const OrderManager = {
 			await config.mail.newOrderAlert(details);
 		} catch (error) {
 			logger.error(error, { op: 'orderConfirmationEmail', orderNumber: order.number });
-		}
-
-		if (!order.royalMailOrderId) {
-			try {
-				const shippingService = new ShippingService(db);
-				const royalMailOrderId = await ShopClients.royalMail().createOrder({
-					address,
-					createdAt: order.createdAt,
-					email,
-					number: order.number,
-					phone: session.customer_details?.phone,
-					serviceCode: await shippingService.serviceCode(order.shippingService),
-					shippingPence: order.shippingPence,
-					subtotalPence: order.subtotalPence,
-					totalPence: order.totalPence,
-					weightGrams: order.weightGrams ?? 0,
-				});
-				await service.setRoyalMailOrderId(order.id, royalMailOrderId);
-			} catch (error) {
-				if (error instanceof ClickAndDropRejected) {
-					logger.warn(
-						'Click & Drop refused the order at payment; staff can fix it and send it from the order page',
-						{
-							orderNumber: order.number,
-							reason: error.reason,
-						}
-					);
-				} else {
-					logger.error(error, { op: 'royalMailPush', orderNumber: order.number });
-				}
-			}
 		}
 	},
 

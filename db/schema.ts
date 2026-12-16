@@ -227,7 +227,7 @@ export const orders = sqliteTable(
 		paidAt: integer('paid_at'),
 		/** Total refunded through Stripe so far, in pence. Equal to `totalPence` means fully refunded. */
 		refundedPence: integer('refunded_pence').notNull().default(0),
-		/** Click & Drop order identifier, once the order has been pushed to Royal Mail. */
+		/** Click & Drop order identifier, once staff send it at packing. */
 		royalMailOrderId: text('royal_mail_order_id'),
 		shippedAt: integer('shipped_at'),
 		shippingAddressId: integer('shipping_address_id')

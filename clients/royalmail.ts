@@ -1,6 +1,6 @@
 import type { PackageFormat } from '../db/schema';
 
-/** Royal Mail Click & Drop API: paid orders are pushed in so staff can print the label. */
+/** Royal Mail Click & Drop API: orders are sent at packing so staff can print the label. */
 const ORDERS_URL = 'https://api.parcel.royalmail.com/api/v1/orders';
 
 export type ClickAndDropOrder = {
