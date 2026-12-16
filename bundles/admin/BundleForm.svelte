@@ -70,32 +70,28 @@
 	schema={BundleFormSchema}
 >
 	<section class={section}>
-		<Field field={f.name} label="Name">
-			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-		</Field>
+		<Field field={f.name} label="Name"><Input {...f.name.as('text')} /></Field>
 		<Grid columns={2} gap="md" stack>
 			<Field field={f.slug} label="Slug (URL)" optional>
-				{#snippet children(field)}
-					<Input placeholder="made from the name" {...field.as('text')} />
-				{/snippet}
+				<Input placeholder="made from the name" {...f.slug.as('text')} />
 			</Field>
-			<Field field={f.image} label="Image file name" optional>
-				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-			</Field>
+			<Field field={f.image} label="Image file name" optional
+				><Input {...f.image.as('text')} /></Field
+			>
 		</Grid>
-		<Field field={f.description} label="Description" optional>
-			{#snippet children(field)}<TextArea {...field.as('text')} />{/snippet}
-		</Field>
+		<Field field={f.description} label="Description" optional
+			><TextArea {...f.description.as('text')} /></Field
+		>
 		<Grid columns={3} gap="md" stack>
-			<Field field={f.sortOrder} label="Sort order">
-				{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
-			</Field>
-			<Field field={f.discountPercent} label="Bundle discount % (not for kits)">
-				{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
-			</Field>
-			<Field field={f.active} inline label="On sale in the shop">
-				{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
-			</Field>
+			<Field field={f.sortOrder} label="Sort order"
+				><Input inputmode="numeric" {...f.sortOrder.as('number')} /></Field
+			>
+			<Field field={f.discountPercent} label="Bundle discount % (not for kits)"
+				><Input inputmode="numeric" {...f.discountPercent.as('number')} /></Field
+			>
+			<Field field={f.active} inline label="On sale in the shop"
+				><Checkbox {...f.active.as('checkbox')} /></Field
+			>
 		</Grid>
 	</section>
 

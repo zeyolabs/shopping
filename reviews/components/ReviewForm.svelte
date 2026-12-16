@@ -20,23 +20,17 @@
 
 <Form class="mt-3 grid gap-3" {form} hidden={{ number, productId, token }} schema={ReviewSchema}>
 	<Field field={f.rating} label="Rating for {name}">
-		{#snippet children(field)}
-			<Select
-				{...field.as('select')}
-				getLabel={stars}
-				items={RATINGS}
-				placeholder="Choose a rating"
-			/>
-		{/snippet}
+		<Select
+			{...f.rating.as('select')}
+			getLabel={stars}
+			items={RATINGS}
+			placeholder="Choose a rating"
+		/>
 	</Field>
-	<Field field={f.title} label="Headline" optional>
-		{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-	</Field>
-	<Field field={f.body} label="Your review">
-		{#snippet children(field)}<TextArea {...field.as('text')} />{/snippet}
-	</Field>
-	<Field field={f.name} label="Name to show">
-		{#snippet children(field)}<Input autocomplete="given-name" {...field.as('text')} />{/snippet}
-	</Field>
+	<Field field={f.title} label="Headline" optional><Input {...f.title.as('text')} /></Field>
+	<Field field={f.body} label="Your review"><TextArea {...f.body.as('text')} /></Field>
+	<Field field={f.name} label="Name to show"
+		><Input autocomplete="given-name" {...f.name.as('text')} /></Field
+	>
 	<div><Button loading={isLoading(form)} type="submit">Send review</Button></div>
 </Form>

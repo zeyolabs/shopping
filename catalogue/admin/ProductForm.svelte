@@ -78,28 +78,22 @@
 >
 	<section class={section}>
 		<Title level={2} size="sm">Basics</Title>
-		<Field field={f.name} label="Name">
-			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-		</Field>
+		<Field field={f.name} label="Name"><Input {...f.name.as('text')} /></Field>
 		<Grid columns={2} gap="md" stack>
 			<Field field={f.slug} label="Slug (URL)" optional>
-				{#snippet children(field)}
-					<Input placeholder="made from the name" {...field.as('text')} />
-				{/snippet}
+				<Input placeholder="made from the name" {...f.slug.as('text')} />
 			</Field>
-			<Field field={f.sku} label="SKU">
-				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-			</Field>
-			<Field field={f.price} label="Price (£)">
-				{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
-			</Field>
-			<Field field={f.comparePrice} label="Was price (£)" optional>
-				{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
-			</Field>
+			<Field field={f.sku} label="SKU"><Input {...f.sku.as('text')} /></Field>
+			<Field field={f.price} label="Price (£)"
+				><Input inputmode="decimal" {...f.price.as('text')} /></Field
+			>
+			<Field field={f.comparePrice} label="Was price (£)" optional
+				><Input inputmode="decimal" {...f.comparePrice.as('text')} /></Field
+			>
 		</Grid>
-		<Field field={f.active} inline label="On sale in the shop">
-			{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
-		</Field>
+		<Field field={f.active} inline label="On sale in the shop"
+			><Checkbox {...f.active.as('checkbox')} /></Field
+		>
 		{#if p && slug && p.slug !== slug}
 			<Text color="secondary">
 				The old URL /product/{p.slug} will redirect to the new one.
@@ -112,13 +106,11 @@
 		<Field
 			field={f.shortDescription}
 			label="Short description (search results, top of the page)"
-			optional
+			optional><Input {...f.shortDescription.as('text')} /></Field
 		>
-			{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-		</Field>
-		<Field field={f.description} label="Full description" optional>
-			{#snippet children(field)}<TextArea defaultHeight={200} {...field.as('text')} />{/snippet}
-		</Field>
+		<Field field={f.description} label="Full description" optional
+			><TextArea defaultHeight={200} {...f.description.as('text')} /></Field
+		>
 	</section>
 
 	<section class={section}>
@@ -206,9 +198,9 @@
 			<datalist id="variation-groups">
 				{#each options.variationGroups as group (group)}<option value={group}></option>{/each}
 			</datalist>
-			<Field field={f.variationLabel} label="This option" optional>
-				{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-			</Field>
+			<Field field={f.variationLabel} label="This option" optional
+				><Input {...f.variationLabel.as('text')} /></Field
+			>
 		</Grid>
 	</section>
 
@@ -221,29 +213,19 @@
 		</div>
 		<Grid columns={3} gap="md" stack>
 			<Field field={f.massGrams} label="Weight (g)">
-				{#snippet children(field)}
-					<Input inputmode="numeric" {...field.as('number')} />
-				{/snippet}
+				<Input inputmode="numeric" {...f.massGrams.as('number')} />
 			</Field>
 			<Field field={f.maxPerOrder} label="Max per order">
-				{#snippet children(field)}
-					<Input inputmode="numeric" {...field.as('number')} />
-				{/snippet}
+				<Input inputmode="numeric" {...f.maxPerOrder.as('number')} />
 			</Field>
 			<Field field={f.packSize} label="Pack size (units)">
-				{#snippet children(field)}
-					<Input inputmode="numeric" {...field.as('number')} />
-				{/snippet}
+				<Input inputmode="numeric" {...f.packSize.as('number')} />
 			</Field>
 			<Field field={f.lowStockThreshold} label="&quot;Only N left&quot; from" optional>
-				{#snippet children(field)}
-					<Input inputmode="numeric" placeholder="never" {...field.as('number')} />
-				{/snippet}
+				<Input inputmode="numeric" placeholder="never" {...f.lowStockThreshold.as('number')} />
 			</Field>
 			<Field field={f.sortOrder} label="Sort order">
-				{#snippet children(field)}
-					<Input inputmode="numeric" {...field.as('number')} />
-				{/snippet}
+				<Input inputmode="numeric" {...f.sortOrder.as('number')} />
 			</Field>
 		</Grid>
 	</section>

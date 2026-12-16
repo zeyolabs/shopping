@@ -319,21 +319,16 @@
 					reset={false}
 					schema={ParcelSchema}
 				>
-					<Field field={parcelForm.fields.weightGrams} label="Weight (g)">
-						{#snippet children(field)}<Input
-								inputmode="numeric"
-								{...field.as('number')}
-							/>{/snippet}
-					</Field>
+					<Field field={parcelForm.fields.weightGrams} label="Weight (g)"
+						><Input inputmode="numeric" {...parcelForm.fields.weightGrams.as('number')} /></Field
+					>
 					<Field field={parcelForm.fields.format}>
-						{#snippet children(field)}
-							<Select
-								{...field.as('select')}
-								getLabel={(f) => Packing.FORMAT_LABELS[f]}
-								items={PACKAGE_FORMATS}
-								placeholder="Package format"
-							/>
-						{/snippet}
+						<Select
+							{...parcelForm.fields.format.as('select')}
+							getLabel={(f) => Packing.FORMAT_LABELS[f]}
+							items={PACKAGE_FORMATS}
+							placeholder="Package format"
+						/>
 					</Field>
 					<div>
 						<Button loading={isLoading(parcelForm)} type="submit">Save parcel</Button>
@@ -373,51 +368,35 @@
 					reset={false}
 					schema={OrderDetailsSchema}
 				>
-					<Field field={d.name} label="Name">
-						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.email} label="Email">
-						{#snippet children(field)}<Input inputmode="email" {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.phone} label="Phone" optional>
-						{#snippet children(field)}<Input inputmode="tel" {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.line1} label="Address line 1">
-						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.line2} label="Address line 2" optional>
-						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.city} label="Town or city">
-						{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-					</Field>
-					<Field field={d.postcode} label="Postcode">
-						{#snippet children(field)}<Input
-								autocapitalize="characters"
-								{...field.as('text')}
-							/>{/snippet}
-					</Field>
-					<Field field={d.country} label="Country code (e.g. GB)">
-						{#snippet children(field)}<Input
-								autocapitalize="characters"
-								{...field.as('text')}
-							/>{/snippet}
-					</Field>
+					<Field field={d.name} label="Name"><Input {...d.name.as('text')} /></Field>
+					<Field field={d.email} label="Email"
+						><Input inputmode="email" {...d.email.as('text')} /></Field
+					>
+					<Field field={d.phone} label="Phone" optional
+						><Input inputmode="tel" {...d.phone.as('text')} /></Field
+					>
+					<Field field={d.line1} label="Address line 1"><Input {...d.line1.as('text')} /></Field>
+					<Field field={d.line2} label="Address line 2" optional
+						><Input {...d.line2.as('text')} /></Field
+					>
+					<Field field={d.city} label="Town or city"><Input {...d.city.as('text')} /></Field>
+					<Field field={d.postcode} label="Postcode"
+						><Input autocapitalize="characters" {...d.postcode.as('text')} /></Field
+					>
+					<Field field={d.country} label="Country code (e.g. GB)"
+						><Input autocapitalize="characters" {...d.country.as('text')} /></Field
+					>
 					<Field field={d.shippingService}>
-						{#snippet children(field)}
-							<Select
-								{...field.as('select')}
-								getLabel={(s) => services.find((x) => x.service === s)?.name ?? s}
-								items={services.map((s) => s.service)}
-								placeholder="Postage service"
-							/>
-						{/snippet}
+						<Select
+							{...d.shippingService.as('select')}
+							getLabel={(s) => services.find((x) => x.service === s)?.name ?? s}
+							items={services.map((s) => s.service)}
+							placeholder="Postage service"
+						/>
 					</Field>
 					{#if order.status === 'shipped'}
 						<Field field={d.trackingNumber} label="Tracking number (no email is sent)" optional>
-							{#snippet children(field)}
-								<Input autocapitalize="characters" {...field.as('text')} />
-							{/snippet}
+							<Input autocapitalize="characters" {...d.trackingNumber.as('text')} />
 						</Field>
 					{/if}
 					<div>
@@ -445,9 +424,9 @@
 				reset={false}
 				schema={RefundSchema}
 			>
-				<Field field={refundForm.fields.amount} label="Amount (£)">
-					{#snippet children(field)}<Input inputmode="decimal" {...field.as('text')} />{/snippet}
-				</Field>
+				<Field field={refundForm.fields.amount} label="Amount (£)"
+					><Input inputmode="decimal" {...refundForm.fields.amount.as('text')} /></Field
+				>
 				<div>
 					<Button loading={isLoading(refundForm)} type="submit" variant="secondary">Refund</Button>
 				</div>
@@ -481,15 +460,15 @@
 				reset={false}
 				schema={ShipSchema}
 			>
-				<Field field={shipForm.fields.trackingNumber} label="Tracking number" optional>
-					{#snippet children(field)}<Input
-							autocapitalize="characters"
-							{...field.as('text')}
-						/>{/snippet}
-				</Field>
-				<Field field={shipForm.fields.skipEmail} inline label="Do not email the customer">
-					{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
-				</Field>
+				<Field field={shipForm.fields.trackingNumber} label="Tracking number" optional
+					><Input
+						autocapitalize="characters"
+						{...shipForm.fields.trackingNumber.as('text')}
+					/></Field
+				>
+				<Field field={shipForm.fields.skipEmail} inline label="Do not email the customer"
+					><Checkbox {...shipForm.fields.skipEmail.as('checkbox')} /></Field
+				>
 				<div>
 					<Button loading={isLoading(shipForm)} loadingMessage="Sending…" type="submit">
 						{order.shippedAt ? 'Save and resend email' : 'Mark as dispatched and email customer'}

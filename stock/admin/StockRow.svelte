@@ -17,7 +17,7 @@
 		<!-- The column header says "Stock"; the label names the product for screen readers. -->
 		<Field field={form.fields.stock}>
 			{#snippet label()}<Span class="sr-only">Stock for {name}</Span>{/snippet}
-			{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
+			<Input inputmode="numeric" {...form.fields.stock.as('number')} />
 		</Field>
 		<Button loading={isLoading(form)} type="submit">Save</Button>
 	</Cluster>
