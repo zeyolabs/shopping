@@ -59,8 +59,8 @@ importers:
         specifier: 3.24.1
         version: 3.24.1(eslint@10.15.0(supports-color@10.2.2))(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       globals:
-        specifier: 17.14.0
-        version: 17.14.0
+        specifier: 17.15.0
+        version: 17.15.0
       miniflare:
         specifier: 4.20260730.0
         version: 4.20260730.0(@types/node@26.6.6)
@@ -1414,6 +1414,10 @@ packages:
 
   globals@17.14.0:
     resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
+    engines: {node: '>=18'}
+
+  globals@17.15.0:
+    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
   globalyzer@0.1.0:
@@ -3336,6 +3340,8 @@ snapshots:
   globals@16.5.0: {}
 
   globals@17.14.0: {}
+
+  globals@17.15.0: {}
 
   globalyzer@0.1.0: {}
 
