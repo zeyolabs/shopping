@@ -42,20 +42,16 @@
 	reset={false}
 	schema={CategoryFormSchema}
 >
-	<Field field={f.name} label="Name">
-		{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
-	</Field>
+	<Field field={f.name} label="Name"><Input {...f.name.as('text')} /></Field>
 	<Field field={f.slug} label="Slug (URL)" optional>
-		{#snippet children(field)}
-			<Input placeholder="made from the name" {...field.as('text')} />
-		{/snippet}
+		<Input placeholder="made from the name" {...f.slug.as('text')} />
 	</Field>
-	<Field field={f.description} label="Description" optional>
-		{#snippet children(field)}<TextArea {...field.as('text')} />{/snippet}
-	</Field>
-	<Field field={f.sortOrder} label="Sort order">
-		{#snippet children(field)}<Input inputmode="numeric" {...field.as('number')} />{/snippet}
-	</Field>
+	<Field field={f.description} label="Description" optional
+		><TextArea {...f.description.as('text')} /></Field
+	>
+	<Field field={f.sortOrder} label="Sort order"
+		><Input inputmode="numeric" {...f.sortOrder.as('number')} /></Field
+	>
 	<Cluster gap="sm">
 		<Button loading={isLoading(form)} type="submit">Save</Button>
 		<Button onclick={onDone} variant="secondary">Cancel</Button>
