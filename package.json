@@ -72,8 +72,8 @@
 		"@zeyolabs/kit": "2026.12.6",
 		"@zeyolabs/ui": "2026.12.12",
 		"drizzle-orm": "0.45.4",
-		"eslint": "10.15.0",
-		"eslint-config-prettier": "10.1.8",
+		"eslint": "10.17.0",
+		"eslint-config-prettier": "10.2.0",
 		"eslint-plugin-drizzle": "0.2.3",
 		"eslint-plugin-perfectionist": "5.14.0",
 		"eslint-plugin-svelte": "3.24.1",
@@ -85,7 +85,7 @@
 		"svelte-check": "4.7.8",
 		"svelte-eslint-parser": "1.10.1",
 		"typescript": "6.0.3",
-		"typescript-eslint": "8.74.0",
+		"typescript-eslint": "8.77.0",
 		"vitest": "5.1.2",
 		"zod": "4.6.7"
 	}
