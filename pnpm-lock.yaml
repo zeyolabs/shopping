@@ -13,11 +13,11 @@ importers:
   .:
     dependencies:
       '@lucide/svelte':
-        specifier: 1.73.0
-        version: 1.73.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))
+        specifier: 1.96.0
+        version: 1.96.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))
       stripe:
-        specifier: 23.2.0
-        version: 23.2.0(@types/node@26.6.6)
+        specifier: 23.4.0
+        version: 23.4.0(@types/node@26.6.6)
       svelte-sonner:
         specifier: 1.2.3
         version: 1.2.3(svelte@5.63.0(@typescript-eslint/types@8.72.2))
@@ -38,8 +38,8 @@ importers:
         specifier: 2026.12.6
         version: 2026.12.6(57726e3e55099a7f550a5a43399a982a)
       '@zeyolabs/ui':
-        specifier: 2026.12.12
-        version: 2026.12.12(@cloudflare/workers-types@5.20261225.1)(@sveltejs/kit@3.7.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6)))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)))(@zeyolabs/kit@2026.12.6(57726e3e55099a7f550a5a43399a982a))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6))
+        specifier: 2026.12.16
+        version: 2026.12.16(@cloudflare/workers-types@5.20261225.1)(@sveltejs/kit@3.7.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6)))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)))(@zeyolabs/kit@2026.12.6(57726e3e55099a7f550a5a43399a982a))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6))
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4(@cloudflare/workers-types@5.20261225.1)(@opentelemetry/api@1.10.0)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.23.1)
@@ -423,13 +423,13 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lucide/svelte@1.73.0':
-    resolution: {integrity: sha512-Rz1uA9aTJ7HA/j2Hf9Dm2OVM8NtkzHnNeIQvVWoUkpf1ZD/7dR9cB4ftjbOiWAeJrKkEAVvTDrcVtITFdx6KAA==}
+  '@lucide/svelte@1.78.0':
+    resolution: {integrity: sha512-j/UQMuE3o/JU4oq3DAUlQpmTCG5JsLi4LxEpNS7mIGqVxfmV8wozq3MeOSNHcsk07dHC0RZtUfpBrxyEMelOHA==}
     peerDependencies:
       svelte: ^5
 
-  '@lucide/svelte@1.78.0':
-    resolution: {integrity: sha512-j/UQMuE3o/JU4oq3DAUlQpmTCG5JsLi4LxEpNS7mIGqVxfmV8wozq3MeOSNHcsk07dHC0RZtUfpBrxyEMelOHA==}
+  '@lucide/svelte@1.96.0':
+    resolution: {integrity: sha512-09vECdzXYnTJjpWJ4UXd0o8ASHncTxHi8nF9RyIx/E0s8JK51PQIbr2+Unbu8PpnDDR7PJmDEb9CktdepF/ulA==}
     peerDependencies:
       svelte: ^5
 
@@ -1009,8 +1009,8 @@ packages:
       vitest:
         optional: true
 
-  '@zeyolabs/ui@2026.12.12':
-    resolution: {integrity: sha512-bJWKpLCHV/QdT4kRc8YVHJ0Gk3DKOV7+pKL9zy6B0sL1THM2HHv09cRA37CmDeDldJ7wVwc1aiBepZjzzjQ1BA==}
+  '@zeyolabs/ui@2026.12.16':
+    resolution: {integrity: sha512-axBFp37omKKejCywBO5mvexWrP79vDiUoTaQe0UlgJlLhk2evcaXeqDEQ8PBeVUAW0Qi9Jl5//kIaRovxJzPhg==}
     engines: {node: '>=24.0.0', pnpm: ^11.0.0}
     peerDependencies:
       '@sveltejs/kit': ^3.1.1
@@ -1920,8 +1920,8 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  stripe@23.2.0:
-    resolution: {integrity: sha512-0W0J4yA9qFO2rnF61v8Y62OiO2SmAR+Cv04VJaFUMpCxiq8lG5bxEYbeSMSpMDR9ofFZGd+Z/iUIgSFbOolmUw==}
+  stripe@23.4.0:
+    resolution: {integrity: sha512-9TCSxe0M1pQheiq1CwF0at7AOLZn3FWQma5KOk3k239jNZRMbknTsMeNPQO2xCxXEzDAoYn9LNznScfroZq91A==}
     engines: {node: '>=20'}
     peerDependencies:
       '@types/node': '>=20'
@@ -2463,11 +2463,11 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lucide/svelte@1.73.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))':
+  '@lucide/svelte@1.78.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))':
     dependencies:
       svelte: 5.63.0(@typescript-eslint/types@8.72.2)
 
-  '@lucide/svelte@1.78.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))':
+  '@lucide/svelte@1.96.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))':
     dependencies:
       svelte: 5.63.0(@typescript-eslint/types@8.72.2)
 
@@ -3011,7 +3011,7 @@ snapshots:
       - typescript
       - wrangler
 
-  '@zeyolabs/ui@2026.12.12(@cloudflare/workers-types@5.20261225.1)(@sveltejs/kit@3.7.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6)))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)))(@zeyolabs/kit@2026.12.6(57726e3e55099a7f550a5a43399a982a))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6))':
+  '@zeyolabs/ui@2026.12.16(@cloudflare/workers-types@5.20261225.1)(@sveltejs/kit@3.7.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6)))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)))(@zeyolabs/kit@2026.12.6(57726e3e55099a7f550a5a43399a982a))(svelte@5.63.0(@typescript-eslint/types@8.72.2))(vite@8.3.5(@types/node@26.6.6))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@lucide/svelte': 1.78.0(svelte@5.63.0(@typescript-eslint/types@8.72.2))
@@ -3806,7 +3806,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  stripe@23.2.0(@types/node@26.6.6):
+  stripe@23.4.0(@types/node@26.6.6):
     optionalDependencies:
       '@types/node': 26.6.6
 

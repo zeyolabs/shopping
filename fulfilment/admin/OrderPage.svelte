@@ -325,12 +325,12 @@
 						<Input inputmode="numeric" {...parcelForm.fields.weightGrams.as('number')} />
 					</Field>
 					<Field field={parcelForm.fields.format}>
-						<Select
-							{...parcelForm.fields.format.as('select')}
-							getLabel={(f) => Packing.FORMAT_LABELS[f]}
-							items={PACKAGE_FORMATS}
-							placeholder="Package format"
-						/>
+						<Select.Root {...parcelForm.fields.format.as('select')}>
+							<Select.Placeholder>Package format</Select.Placeholder>
+							{#each PACKAGE_FORMATS as format (format)}
+								<Select.Opt value={format}>{Packing.FORMAT_LABELS[format]}</Select.Opt>
+							{/each}
+						</Select.Root>
 					</Field>
 					<div>
 						<Button loading={isLoading(parcelForm)} type="submit">Save parcel</Button>
@@ -390,12 +390,12 @@
 						<Input autocapitalize="characters" {...d.country.as('text')} />
 					</Field>
 					<Field field={d.shippingService}>
-						<Select
-							{...d.shippingService.as('select')}
-							getLabel={(s) => services.find((x) => x.service === s)?.name ?? s}
-							items={services.map((s) => s.service)}
-							placeholder="Postage service"
-						/>
+						<Select.Root {...d.shippingService.as('select')}>
+							<Select.Placeholder>Postage service</Select.Placeholder>
+							{#each services as { name, service } (service)}
+								<Select.Opt value={service}>{name}</Select.Opt>
+							{/each}
+						</Select.Root>
 					</Field>
 					{#if order.status === 'shipped'}
 						<Field field={d.trackingNumber} label="Tracking number (no email is sent)" optional>

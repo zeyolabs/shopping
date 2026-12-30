@@ -20,12 +20,12 @@
 
 <Form class="mt-3 grid gap-3" {form} hidden={{ number, productId, token }} schema={ReviewSchema}>
 	<Field field={f.rating} label="Rating for {name}">
-		<Select
-			{...f.rating.as('select')}
-			getLabel={stars}
-			items={RATINGS}
-			placeholder="Choose a rating"
-		/>
+		<Select.Root {...f.rating.as('select')}>
+			<Select.Placeholder>Choose a rating</Select.Placeholder>
+			{#each RATINGS as rating (rating)}
+				<Select.Opt value={rating}>{stars(rating)}</Select.Opt>
+			{/each}
+		</Select.Root>
 	</Field>
 	<Field field={f.title} label="Headline" optional><Input {...f.title.as('text')} /></Field>
 	<Field field={f.body} label="Your review"><TextArea {...f.body.as('text')} /></Field>
