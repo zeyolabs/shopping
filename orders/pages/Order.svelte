@@ -71,9 +71,9 @@
 			<Text class="mt-4">
 				Tracking number:
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external Royal Mail URL -->
-				<a class="underline" href={tracking} rel="noopener" target="_blank"
-					>{order.trackingNumber}</a
-				>
+				<a class="underline" href={tracking} rel="noopener" target="_blank">
+					{order.trackingNumber}
+				</a>
 			</Text>
 		{:else if order.shippedAt}
 			<Text class="mt-4" color="secondary">This parcel is sent untracked.</Text>
@@ -127,9 +127,9 @@
 	{#if order.hasInvoice}
 		<Text class="mt-3 text-right">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- server route, opens Stripe's PDF -->
-			<a class="underline" href="{page.url.pathname}/invoice" rel="external"
-				>Download invoice (PDF)</a
-			>
+			<a class="underline" href="{page.url.pathname}/invoice" rel="external">
+				Download invoice (PDF)
+			</a>
 		</Text>
 	{/if}
 
@@ -175,9 +175,9 @@
 	{/if}
 
 	<Text class="mt-8" color="secondary">
-		Need help? Email <a class="underline" href="mailto:{context.supportEmail}"
-			>{context.supportEmail}</a
-		>, quoting {order.number}.
+		Need help? Email <a class="underline" href="mailto:{context.supportEmail}">
+			{context.supportEmail}
+		</a>, quoting {order.number}.
 	</Text>
 
 	{#snippet pending()}

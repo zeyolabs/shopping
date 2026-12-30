@@ -39,8 +39,10 @@
 		/>
 		<button
 			class="h-[var(--control-h)] rounded-md bg-[var(--primary-strong)] px-4 text-white"
-			type="submit"><Span bold>Search</Span></button
+			type="submit"
 		>
+			<Span bold>Search</Span>
+		</button>
 	</Cluster>
 </form>
 

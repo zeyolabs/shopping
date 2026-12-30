@@ -158,9 +158,9 @@
 						<Text class="w-20 text-right">
 							{Money.format(bundle.pricePence)}
 							{#if bundle.listPricePence > bundle.pricePence}
-								<Span class="block" color="tertiary" size="xs"
-									><s>{Money.format(bundle.listPricePence)}</s></Span
-								>
+								<Span class="block" color="tertiary" size="xs">
+									<s>{Money.format(bundle.listPricePence)}</s>
+								</Span>
 							{/if}
 						</Text>
 					</Cluster>

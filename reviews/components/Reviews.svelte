@@ -30,10 +30,10 @@
 	{:else}
 		<Cluster class="mt-2" gap="xs">
 			<Stars rating={reviews.average} />
-			<Span
-				>{reviews.average} out of 5, from {reviews.count}
-				{reviews.count === 1 ? 'review' : 'reviews'}</Span
-			>
+			<Span>
+				{reviews.average} out of 5, from {reviews.count}
+				{reviews.count === 1 ? 'review' : 'reviews'}
+			</Span>
 		</Cluster>
 		<ul class="mt-4 divide-y divide-[var(--bd)] border-y border-[var(--bd)]">
 			{#each reviews.list as review (review.id)}

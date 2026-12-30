@@ -75,23 +75,23 @@
 			<Field field={f.slug} label="Slug (URL)" optional>
 				<Input placeholder="made from the name" {...f.slug.as('text')} />
 			</Field>
-			<Field field={f.image} label="Image file name" optional
-				><Input {...f.image.as('text')} /></Field
-			>
+			<Field field={f.image} label="Image file name" optional>
+				<Input {...f.image.as('text')} />
+			</Field>
 		</Grid>
-		<Field field={f.description} label="Description" optional
-			><TextArea {...f.description.as('text')} /></Field
-		>
+		<Field field={f.description} label="Description" optional>
+			<TextArea {...f.description.as('text')} />
+		</Field>
 		<Grid columns={3} gap="md" stack>
-			<Field field={f.sortOrder} label="Sort order"
-				><Input inputmode="numeric" {...f.sortOrder.as('number')} /></Field
-			>
-			<Field field={f.discountPercent} label="Bundle discount % (not for kits)"
-				><Input inputmode="numeric" {...f.discountPercent.as('number')} /></Field
-			>
-			<Field field={f.active} inline label="On sale in the shop"
-				><Checkbox {...f.active.as('checkbox')} /></Field
-			>
+			<Field field={f.sortOrder} label="Sort order">
+				<Input inputmode="numeric" {...f.sortOrder.as('number')} />
+			</Field>
+			<Field field={f.discountPercent} label="Bundle discount % (not for kits)">
+				<Input inputmode="numeric" {...f.discountPercent.as('number')} />
+			</Field>
+			<Field field={f.active} inline label="On sale in the shop">
+				<Checkbox {...f.active.as('checkbox')} />
+			</Field>
 		</Grid>
 	</section>
 
@@ -103,8 +103,10 @@
 					<Button
 						onclick={() => steps.set(stepRows.filter((_: unknown, j: number) => j !== i))}
 						size="sm"
-						variant="secondary">Remove step</Button
+						variant="secondary"
 					>
+						Remove step
+					</Button>
 				{/if}
 			</div>
 			<div>
@@ -125,9 +127,9 @@
 					</select>
 				</div>
 				<div>
-					<label class="form-label" for="step-{i}-max-per-choice"
-						>Kit fill: most slots per product (blank = no limit)</label
-					>
+					<label class="form-label" for="step-{i}-max-per-choice">
+						Kit fill: most slots per product (blank = no limit)
+					</label>
 					<input
 						id="step-{i}-max-per-choice"
 						{...steps[i].maxPerChoice.as('text')}
@@ -157,9 +159,9 @@
 				</div>
 			</Grid>
 			<div>
-				<label class="form-label" for="step-{i}-skus"
-					>Products offered, one SKU per line (a kit base as SKU=slots, e.g. BASE44=16)</label
-				>
+				<label class="form-label" for="step-{i}-skus">
+					Products offered, one SKU per line (a kit base as SKU=slots, e.g. BASE44=16)
+				</label>
 				<textarea
 					id="step-{i}-skus"
 					{...steps[i].skus.as('text')}

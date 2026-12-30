@@ -65,8 +65,9 @@
 			<a
 				class="inline-block rounded-full border border-[var(--bd)] px-3.5 py-1.5 hover:border-[var(--primary-strong)] hover:bg-[var(--primary-soft)]"
 				href={resolve('/category/[slug]', { slug: category.slug })}
-				><Span size="sm">{category.name}</Span></a
 			>
+				<Span size="sm">{category.name}</Span>
+			</a>
 		{/each}
 	</Cluster>
 </nav>

@@ -44,8 +44,10 @@
 					? 'border-[var(--acc)] bg-[var(--acc)] text-white'
 					: 'border-[var(--bd)] bg-white text-[var(--tx)]'}"
 				aria-current={s === status ? 'page' : undefined}
-				href="{resolve('/reviews')}?status={s}"><Span size="sm">{LABELS[s]}</Span></a
+				href="{resolve('/reviews')}?status={s}"
 			>
+				<Span size="sm">{LABELS[s]}</Span>
+			</a>
 		{/each}
 	</Cluster>
 </nav>
@@ -61,14 +63,14 @@
 				<li class="rounded-xl border border-[var(--bd)] bg-white p-4">
 					<Text color="secondary">
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the shop's own domain -->
-						<a href="{context.siteUrl}/product/{review.productSlug}" rel="noopener" target="_blank"
-							>{review.productName}</a
-						>
+						<a href="{context.siteUrl}/product/{review.productSlug}" rel="noopener" target="_blank">
+							{review.productName}
+						</a>
 						{#if review.orderNumber}
 							· order
-							<a href={resolve('/orders/[number]', { number: review.orderNumber })}
-								>{review.orderNumber}</a
-							>
+							<a href={resolve('/orders/[number]', { number: review.orderNumber })}>
+								{review.orderNumber}
+							</a>
 							· {review.email}
 						{:else}
 							· imported
@@ -90,16 +92,18 @@
 					>
 						<Cluster gap="xs">
 							{#if review.status !== 'approved'}
-								<Button {...form.fields.status.as('submit', 'approved')} loading={isLoading(form)}
-									>Approve</Button
-								>
+								<Button {...form.fields.status.as('submit', 'approved')} loading={isLoading(form)}>
+									Approve
+								</Button>
 							{/if}
 							{#if review.status !== 'rejected'}
 								<Button
 									{...form.fields.status.as('submit', 'rejected')}
 									loading={isLoading(form)}
-									variant="secondary">Reject</Button
+									variant="secondary"
 								>
+									Reject
+								</Button>
 							{/if}
 						</Cluster>
 					</Form>

@@ -46,12 +46,12 @@
 	<Field field={f.slug} label="Slug (URL)" optional>
 		<Input placeholder="made from the name" {...f.slug.as('text')} />
 	</Field>
-	<Field field={f.description} label="Description" optional
-		><TextArea {...f.description.as('text')} /></Field
-	>
-	<Field field={f.sortOrder} label="Sort order"
-		><Input inputmode="numeric" {...f.sortOrder.as('number')} /></Field
-	>
+	<Field field={f.description} label="Description" optional>
+		<TextArea {...f.description.as('text')} />
+	</Field>
+	<Field field={f.sortOrder} label="Sort order">
+		<Input inputmode="numeric" {...f.sortOrder.as('number')} />
+	</Field>
 	<Cluster gap="sm">
 		<Button loading={isLoading(form)} type="submit">Save</Button>
 		<Button onclick={onDone} variant="secondary">Cancel</Button>

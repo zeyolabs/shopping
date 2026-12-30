@@ -34,20 +34,20 @@
 				{#each rows as row (row.id)}
 					<tr>
 						<td class="px-4 py-2">
-							<Span bold size="sm"
-								>{row.name}{row.variationLabel ? ` · ${row.variationLabel}` : ''}</Span
-							>
+							<Span bold size="sm">
+								{row.name}{row.variationLabel ? ` · ${row.variationLabel}` : ''}
+							</Span>
 							{#if !row.active}<Badge color="neutral">inactive</Badge>{/if}
 						</td>
 						<td class="px-4 py-2 whitespace-nowrap"><Span size="sm">{row.sku}</Span></td>
 						<td class="px-4 py-2 text-right"><Span size="sm">{row.waiting}</Span></td>
-						<td class="px-4 py-2"
-							><StockRow
+						<td class="px-4 py-2">
+							<StockRow
 								id={row.id}
 								name={`${row.name}${row.variationLabel ? ` ${row.variationLabel}` : ''} (${row.sku})`}
 								stock={row.stock}
-							/></td
-						>
+							/>
+						</td>
 					</tr>
 				{/each}
 			</tbody>

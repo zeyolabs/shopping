@@ -61,21 +61,27 @@
 				class="absolute top-2 left-2 rounded-full bg-white/95 px-2.5 py-1 shadow-sm"
 				bold
 				color="secondary"
-				size="xs">Out of stock</Span
+				size="xs"
 			>
+				Out of stock
+			</Span>
 		{:else if badge.kind === 'low'}
 			<Span
 				class="absolute top-2 left-2 rounded-full bg-white/95 px-2.5 py-1 shadow-sm"
 				bold
 				color="secondary"
-				size="xs">Only {badge.count} left</Span
+				size="xs"
 			>
+				Only {badge.count} left
+			</Span>
 		{:else if onSale}
 			<Span
 				class="absolute top-2 left-2 rounded-full bg-[var(--primary-strong)] px-2.5 py-1 text-white"
 				bold
-				size="xs">Sale</Span
+				size="xs"
 			>
+				Sale
+			</Span>
 		{/if}
 	</div>
 	<div class="px-2 pt-3 pb-2">

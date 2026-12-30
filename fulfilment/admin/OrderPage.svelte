@@ -175,9 +175,9 @@
 				<div class="flex justify-between">
 					<dt><Span size="sm">Delivery</Span></dt>
 					<dd>
-						<Span size="sm"
-							>{order.shippingPence === 0 ? 'Free' : Money.format(order.shippingPence)}</Span
-						>
+						<Span size="sm">
+							{order.shippingPence === 0 ? 'Free' : Money.format(order.shippingPence)}
+						</Span>
 					</dd>
 				</div>
 				<div class="flex justify-between">
@@ -256,8 +256,10 @@
 					{#if stage === 'new'}
 						<Button
 							{...updateOrderForm.fields.step.as('submit', 'start')}
-							loading={isLoading(updateOrderForm)}>Start packing</Button
+							loading={isLoading(updateOrderForm)}
 						>
+							Start packing
+						</Button>
 					{:else if stage === 'packing'}
 						<Button
 							{...updateOrderForm.fields.step.as('submit', 'pack')}
@@ -319,9 +321,9 @@
 					reset={false}
 					schema={ParcelSchema}
 				>
-					<Field field={parcelForm.fields.weightGrams} label="Weight (g)"
-						><Input inputmode="numeric" {...parcelForm.fields.weightGrams.as('number')} /></Field
-					>
+					<Field field={parcelForm.fields.weightGrams} label="Weight (g)">
+						<Input inputmode="numeric" {...parcelForm.fields.weightGrams.as('number')} />
+					</Field>
 					<Field field={parcelForm.fields.format}>
 						<Select.Root {...parcelForm.fields.format.as('select')}>
 							<Select.Placeholder>Package format</Select.Placeholder>
@@ -342,8 +344,9 @@
 		{let services = $derived(await getShippingServices())}
 		<section class="mt-6 max-w-xl rounded-xl border border-[var(--bd)] bg-white p-5">
 			<details>
-				<summary class="cursor-pointer"><Span bold>Edit contact, address and postage</Span></summary
-				>
+				<summary class="cursor-pointer">
+					<Span bold>Edit contact, address and postage</Span>
+				</summary>
 				<Text class="mt-2" color="secondary">
 					For fixing a typo or a customer's request. If you change the country, check the postage
 					service still fits. {#if order.status === 'paid' && order.labelCreatedAt}The label is
@@ -369,23 +372,23 @@
 					schema={OrderDetailsSchema}
 				>
 					<Field field={d.name} label="Name"><Input {...d.name.as('text')} /></Field>
-					<Field field={d.email} label="Email"
-						><Input inputmode="email" {...d.email.as('text')} /></Field
-					>
-					<Field field={d.phone} label="Phone" optional
-						><Input inputmode="tel" {...d.phone.as('text')} /></Field
-					>
+					<Field field={d.email} label="Email">
+						<Input inputmode="email" {...d.email.as('text')} />
+					</Field>
+					<Field field={d.phone} label="Phone" optional>
+						<Input inputmode="tel" {...d.phone.as('text')} />
+					</Field>
 					<Field field={d.line1} label="Address line 1"><Input {...d.line1.as('text')} /></Field>
-					<Field field={d.line2} label="Address line 2" optional
-						><Input {...d.line2.as('text')} /></Field
-					>
+					<Field field={d.line2} label="Address line 2" optional>
+						<Input {...d.line2.as('text')} />
+					</Field>
 					<Field field={d.city} label="Town or city"><Input {...d.city.as('text')} /></Field>
-					<Field field={d.postcode} label="Postcode"
-						><Input autocapitalize="characters" {...d.postcode.as('text')} /></Field
-					>
-					<Field field={d.country} label="Country code (e.g. GB)"
-						><Input autocapitalize="characters" {...d.country.as('text')} /></Field
-					>
+					<Field field={d.postcode} label="Postcode">
+						<Input autocapitalize="characters" {...d.postcode.as('text')} />
+					</Field>
+					<Field field={d.country} label="Country code (e.g. GB)">
+						<Input autocapitalize="characters" {...d.country.as('text')} />
+					</Field>
 					<Field field={d.shippingService}>
 						<Select.Root {...d.shippingService.as('select')}>
 							<Select.Placeholder>Postage service</Select.Placeholder>
@@ -424,9 +427,9 @@
 				reset={false}
 				schema={RefundSchema}
 			>
-				<Field field={refundForm.fields.amount} label="Amount (£)"
-					><Input inputmode="decimal" {...refundForm.fields.amount.as('text')} /></Field
-				>
+				<Field field={refundForm.fields.amount} label="Amount (£)">
+					<Input inputmode="decimal" {...refundForm.fields.amount.as('text')} />
+				</Field>
 				<div>
 					<Button loading={isLoading(refundForm)} type="submit" variant="secondary">Refund</Button>
 				</div>
@@ -460,15 +463,12 @@
 				reset={false}
 				schema={ShipSchema}
 			>
-				<Field field={shipForm.fields.trackingNumber} label="Tracking number" optional
-					><Input
-						autocapitalize="characters"
-						{...shipForm.fields.trackingNumber.as('text')}
-					/></Field
-				>
-				<Field field={shipForm.fields.skipEmail} inline label="Do not email the customer"
-					><Checkbox {...shipForm.fields.skipEmail.as('checkbox')} /></Field
-				>
+				<Field field={shipForm.fields.trackingNumber} label="Tracking number" optional>
+					<Input autocapitalize="characters" {...shipForm.fields.trackingNumber.as('text')} />
+				</Field>
+				<Field field={shipForm.fields.skipEmail} inline label="Do not email the customer">
+					<Checkbox {...shipForm.fields.skipEmail.as('checkbox')} />
+				</Field>
 				<div>
 					<Button loading={isLoading(shipForm)} loadingMessage="Sending…" type="submit">
 						{order.shippedAt ? 'Save and resend email' : 'Mark as dispatched and email customer'}
@@ -482,9 +482,9 @@
 		{#if order.trackingNumber}
 			<Text class="mt-4">
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external Royal Mail URL -->
-				<a href={Orders.trackingUrl(order.trackingNumber)} rel="noopener" target="_blank"
-					>Track {order.trackingNumber} on Royal Mail</a
-				>
+				<a href={Orders.trackingUrl(order.trackingNumber)} rel="noopener" target="_blank">
+					Track {order.trackingNumber} on Royal Mail
+				</a>
 			</Text>
 		{/if}
 		{#if order.stripeInvoiceId}

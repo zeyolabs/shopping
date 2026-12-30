@@ -84,16 +84,16 @@
 				<Input placeholder="made from the name" {...f.slug.as('text')} />
 			</Field>
 			<Field field={f.sku} label="SKU"><Input {...f.sku.as('text')} /></Field>
-			<Field field={f.price} label="Price (£)"
-				><Input inputmode="decimal" {...f.price.as('text')} /></Field
-			>
-			<Field field={f.comparePrice} label="Was price (£)" optional
-				><Input inputmode="decimal" {...f.comparePrice.as('text')} /></Field
-			>
+			<Field field={f.price} label="Price (£)">
+				<Input inputmode="decimal" {...f.price.as('text')} />
+			</Field>
+			<Field field={f.comparePrice} label="Was price (£)" optional>
+				<Input inputmode="decimal" {...f.comparePrice.as('text')} />
+			</Field>
 		</Grid>
-		<Field field={f.active} inline label="On sale in the shop"
-			><Checkbox {...f.active.as('checkbox')} /></Field
-		>
+		<Field field={f.active} inline label="On sale in the shop">
+			<Checkbox {...f.active.as('checkbox')} />
+		</Field>
 		{#if p && slug && p.slug !== slug}
 			<Text color="secondary">
 				The old URL /product/{p.slug} will redirect to the new one.
@@ -106,11 +106,13 @@
 		<Field
 			field={f.shortDescription}
 			label="Short description (search results, top of the page)"
-			optional><Input {...f.shortDescription.as('text')} /></Field
+			optional
 		>
-		<Field field={f.description} label="Full description" optional
-			><TextArea defaultHeight={200} {...f.description.as('text')} /></Field
-		>
+			<Input {...f.shortDescription.as('text')} />
+		</Field>
+		<Field field={f.description} label="Full description" optional>
+			<TextArea defaultHeight={200} {...f.description.as('text')} />
+		</Field>
 	</section>
 
 	<section class={section}>
@@ -141,22 +143,24 @@
 							aria-label="Image {i + 1} alt text"
 							placeholder="Alt text"
 						/>
-						<Button onclick={() => images.set(up(imageRows, i))} size="sm" variant="secondary"
-							>Up</Button
-						>
+						<Button onclick={() => images.set(up(imageRows, i))} size="sm" variant="secondary">
+							Up
+						</Button>
 						<Button
 							onclick={() => images.set(imageRows.filter((_: unknown, j: number) => j !== i))}
 							size="sm"
-							variant="secondary">Remove</Button
+							variant="secondary"
 						>
+							Remove
+						</Button>
 					</Cluster>
 				</li>
 			{/each}
 		</ul>
 		<div>
-			<Button onclick={() => images.set([...imageRows, { alt: '', src: '' }])} variant="secondary"
-				>Add image</Button
-			>
+			<Button onclick={() => images.set([...imageRows, { alt: '', src: '' }])} variant="secondary">
+				Add image
+			</Button>
 		</div>
 	</section>
 
@@ -198,9 +202,9 @@
 			<datalist id="variation-groups">
 				{#each options.variationGroups as group (group)}<option value={group}></option>{/each}
 			</datalist>
-			<Field field={f.variationLabel} label="This option" optional
-				><Input {...f.variationLabel.as('text')} /></Field
-			>
+			<Field field={f.variationLabel} label="This option" optional>
+				<Input {...f.variationLabel.as('text')} />
+			</Field>
 		</Grid>
 	</section>
 
@@ -258,8 +262,10 @@
 							onclick={() =>
 								components.set(componentRows.filter((_: unknown, j: number) => j !== i))}
 							size="sm"
-							variant="secondary">Remove</Button
+							variant="secondary"
 						>
+							Remove
+						</Button>
 					</Cluster>
 				</li>
 			{/each}
@@ -268,8 +274,10 @@
 			<div>
 				<Button
 					onclick={() => components.set([...componentRows, { quantity: 1, sku: '' }])}
-					variant="secondary">Add part</Button
+					variant="secondary"
 				>
+					Add part
+				</Button>
 			</div>
 		{/if}
 	</section>

@@ -65,24 +65,23 @@
 				{#each rows as row (row.id)}
 					<tr>
 						<td class="px-4 py-2">
-							<a href={resolve('/products/[id]', { id: String(row.id) })}
-								><Span bold size="sm"
-									>{row.name}{row.variationLabel ? ` · ${row.variationLabel}` : ''}</Span
-								></a
-							>
+							<a href={resolve('/products/[id]', { id: String(row.id) })}>
+								<Span bold size="sm">
+									{row.name}{row.variationLabel ? ` · ${row.variationLabel}` : ''}
+								</Span>
+							</a>
 							{#if !row.active}<Badge color="neutral">inactive</Badge>{/if}
 						</td>
 						<td class="px-4 py-2 whitespace-nowrap"><Span size="sm">{row.sku}</Span></td>
-						<td class="px-4 py-2 text-right"
-							><Span size="sm">{Money.format(row.pricePence)}</Span></td
-						>
+						<td class="px-4 py-2 text-right">
+							<Span size="sm">{Money.format(row.pricePence)}</Span>
+						</td>
 						<td class="px-4 py-2 text-right"><Span size="sm">{row.stock}</Span></td>
 					</tr>
 				{:else}
-					<tr
-						><td class="px-4 py-6" colspan="4"><Text color="secondary">No products found.</Text></td
-						></tr
-					>
+					<tr>
+						<td class="px-4 py-6" colspan="4"><Text color="secondary">No products found.</Text></td>
+					</tr>
 				{/each}
 			</tbody>
 		</table>
