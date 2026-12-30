@@ -226,9 +226,9 @@
 						{#if p.heading}<Title level={3} size="sm">
 								{p.heading}
 							</Title>{/if}
-						<Text class="whitespace-pre-line {p.heading ? 'mt-1' : ''}" color="secondary"
-							>{p.text}</Text
-						>
+						<Text class="whitespace-pre-line {p.heading ? 'mt-1' : ''}" color="secondary">
+							{p.text}
+						</Text>
 					</div>
 				{/snippet}
 				{#each text.paragraphs.slice(0, visible) as p, i (i)}

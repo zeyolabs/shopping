@@ -190,9 +190,9 @@
 <Title class="mb-10 text-[var(--primary-strong)]" level={1}>{bundle.name}</Title>
 
 {#if bundle.description}
-	<Text class="-mt-4 mb-4 max-w-prose whitespace-pre-line" color="secondary"
-		>{bundle.description}</Text
-	>
+	<Text class="-mt-4 mb-4 max-w-prose whitespace-pre-line" color="secondary">
+		{bundle.description}
+	</Text>
 {/if}
 {#if !kit && bundle.discountPercent > 0}
 	<Text

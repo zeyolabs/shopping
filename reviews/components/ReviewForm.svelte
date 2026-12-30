@@ -29,8 +29,8 @@
 	</Field>
 	<Field field={f.title} label="Headline" optional><Input {...f.title.as('text')} /></Field>
 	<Field field={f.body} label="Your review"><TextArea {...f.body.as('text')} /></Field>
-	<Field field={f.name} label="Name to show"
-		><Input autocomplete="given-name" {...f.name.as('text')} /></Field
-	>
+	<Field field={f.name} label="Name to show">
+		<Input autocomplete="given-name" {...f.name.as('text')} />
+	</Field>
 	<div><Button loading={isLoading(form)} type="submit">Send review</Button></div>
 </Form>

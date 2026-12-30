@@ -153,9 +153,9 @@
 						}}
 						type="checkbox"
 					/>
-					<label for="select-ready"
-						><Span size="sm">Select {Math.min(rows.length, BULK_DISPATCH_LIMIT)}</Span></label
-					>
+					<label for="select-ready">
+						<Span size="sm">Select {Math.min(rows.length, BULK_DISPATCH_LIMIT)}</Span>
+					</label>
 				</Cluster>
 				<Cluster gap="xs" nowrap>
 					<input id="email-customers" type="checkbox" bind:checked={sendEmail} />
@@ -199,20 +199,20 @@
 								</td>
 							{/if}
 							<td class="px-4 py-2">
-								<a href={resolve('/orders/[number]', { number: row.number })}
-									><Span bold size="sm">{row.number}</Span></a
-								>
+								<a href={resolve('/orders/[number]', { number: row.number })}>
+									<Span bold size="sm">{row.number}</Span>
+								</a>
 							</td>
-							<td class="px-4 py-2 whitespace-nowrap"
-								><Span size="sm">{date.format(row.createdAt)}</Span></td
-							>
+							<td class="px-4 py-2 whitespace-nowrap">
+								<Span size="sm">{date.format(row.createdAt)}</Span>
+							</td>
 							<td class="px-4 py-2">
 								<Span size="sm">{row.name}</Span>
 								<Span class="block" color="secondary" size="xs">{row.email} · {row.country}</Span>
 							</td>
-							<td class="px-4 py-2 text-right whitespace-nowrap"
-								><Span size="sm">{Money.format(row.totalPence)}</Span></td
-							>
+							<td class="px-4 py-2 text-right whitespace-nowrap">
+								<Span size="sm">{Money.format(row.totalPence)}</Span>
+							</td>
 							<td class="px-4 py-2">
 								{#if row.status === 'paid' || row.status === 'shipped'}
 									{let stage = $derived(Packing.stage(row))}
