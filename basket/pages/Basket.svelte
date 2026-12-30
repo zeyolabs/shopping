@@ -5,8 +5,8 @@
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
 	import { Form, isLoading } from '@zeyolabs/ui/form';
+	import { Select } from '@zeyolabs/ui/form';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
-	import { Select } from '@zeyolabs/ui/form/primitives';
 	import Head from '@zeyolabs/ui/head/Head.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Stack from '@zeyolabs/ui/layout/Stack.svelte';
@@ -170,16 +170,16 @@
 
 		<Stack class="mt-6 ml-auto max-w-xs" gap="xs">
 			<label class="form-label" for="ship-to">Deliver to</label>
-			<Select
+			<Select.Root
 				id="ship-to"
-				getKey={(country) => country.code}
-				getLabel={(country) => country.name}
-				getValue={(country) => country.code}
-				items={countries}
-				onchange={(code) => code && setShipTo({ country: code })}
-				placeholder="Choose a country"
+				onchange={(code: string | undefined) => code && setShipTo({ country: code })}
 				value={summary.country}
-			/>
+			>
+				<Select.Placeholder>Choose a country</Select.Placeholder>
+				{#each countries as country (country.code)}
+					<Select.Opt value={country.code}>{country.name}</Select.Opt>
+				{/each}
+			</Select.Root>
 		</Stack>
 
 		<dl class="mt-4 ml-auto grid max-w-xs grid-cols-2 gap-y-1">

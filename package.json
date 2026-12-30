@@ -59,7 +59,7 @@
 	"peerDependencies": {
 		"@sveltejs/kit": "^3.1.1",
 		"@zeyolabs/kit": ">=2026.11.62",
-		"@zeyolabs/ui": ">=2026.12.12",
+		"@zeyolabs/ui": ">=2026.12.16",
 		"drizzle-orm": "^0.45.3",
 		"svelte": "^5.57.3",
 		"zod": "^4.6.5"
